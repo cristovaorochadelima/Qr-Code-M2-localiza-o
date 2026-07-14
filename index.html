@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M2 Ultra Fibra</title>
+
+<style>
+body{
+font-family:Arial;
+background:#0057b8;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+margin:0;
+color:white;
+text-align:center;
+}
+
+.card{
+background:white;
+color:#222;
+padding:40px;
+border-radius:20px;
+max-width:420px;
+box-shadow:0 0 20px rgba(0,0,0,.2);
+}
+
+button{
+margin-top:25px;
+padding:18px;
+width:100%;
+font-size:20px;
+background:#25D366;
+border:none;
+color:white;
+border-radius:12px;
+cursor:pointer;
+}
+
+button:hover{
+background:#1ea952;
+}
+</style>
+
+</head>
+<body>
+
+<div class="card">
+
+<h1>M2 Ultra Fibra</h1>
+
+<p>
+Clique abaixo para compartilhar sua localização e solicitar internet.
+</p>
+
+<button onclick="enviar()">
+📍 Enviar localização
+</button>
+
+</div>
+
+<script>
+
+function enviar(){
+
+navigator.geolocation.getCurrentPosition(function(pos){
+
+let lat=pos.coords.latitude;
+let lng=pos.coords.longitude;
+
+let mapa="https://maps.google.com/?q="+lat+","+lng;
+
+let msg="Olá! Tenho interesse em contratar internet.%0A%0AMinha localização:%0A"+mapa;
+
+window.location.href="https://wa.me/556732553827?text="+msg;
+
+});
+
+}
+
+</script>
+
+</body>
+</html>
